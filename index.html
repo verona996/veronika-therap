@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veronika - CBH & RTT Hypnotherapist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cognitive: #2C4A6E;
+            --cognitive-light: #E8EFF7;
+            --cognitive-mid: #4A7AB5;
+            --behavioural: #B5622A;
+            --behavioural-light: #FAF0E8;
+            --behavioural-mid: #D4844E;
+            --hypno: #5C3D7A;
+            --hypno-light: #F0EAF7;
+            --hypno-mid: #8A6AAD;
+            --relax: #3A6B4A;
+            --relax-light: #E8F4EC;
+            --relax-mid: #5A9B70;
+            --neutral: #F7F5F0;
+            --text: #1A1A2E;
+            --text-light: #5A5A72;
+            --white: #FFFFFF;
+            --border: #E2DDD8;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 40px rgba(0,0,0,0.14);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--neutral);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(247, 245, 240, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--cognitive);
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-light);
+            padding: 0.4rem 0.7rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--cognitive);
+            background: var(--cognitive-light);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 120px 2rem 80px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--cognitive-light);
+            color: var(--cognitive);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--hypno);
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-tag.cog { color: var(--cognitive); }
+        .section-tag.hyp { color: var(--hypno); }
+        .section-tag.rel { color: var(--relax); }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+        }
+
+        .section-intro {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            max-width: 680px;
+            margin-bottom: 3rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* CALLOUT BOX */
+        .callout {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.6rem 2rem;
+            margin: 2rem 0;
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .callout-icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .callout-text strong {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            color: var(--cognitive);
+        }
+
+        /* MODALITY CARDS */
+        .modality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .modality-card {
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem 1.8rem;
+            transition: all 0.25s;
+            text-align: center;
+        }
+
+        .modality-card:hover {
+            border-color: var(--cognitive);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+
+        .modality-card.cbh {
+            border-color: var(--cognitive-mid);
+            background: linear-gradient(135deg, var(--cognitive-light), rgba(232, 239, 247, 0.4));
+        }
+
+        .modality-card.rtt {
+            border-color: var(--hypno-mid);
+            background: linear-gradient(135deg, var(--hypno-light), rgba(240, 234, 247, 0.4));
+        }
+
+        .modality-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .modality-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+        }
+
+        .modality-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        /* CTA BUTTONS */
+        .cta-button {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 100px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .cta-button.cbh {
+            background: var(--cognitive);
+            color: white;
+        }
+
+        .cta-button.cbh:hover {
+            background: var(--cognitive-mid);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .cta-button.rtt {
+            background: var(--hypno);
+            color: white;
+        }
+
+        .cta-button.rtt:hover {
+            background: var(--hypno-mid);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1A1A2E;
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            margin-top: 4rem;
+        }
+
+        footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .modality-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero > * {
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .hero > *:nth-child(1) { animation-delay: 0.1s; }
+        .hero > *:nth-child(2) { animation-delay: 0.2s; }
+        .hero > *:nth-child(3) { animation-delay: 0.3s; }
+        .hero > *:nth-child(4) { animation-delay: 0.4s; }
+
+        section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <div class="nav-logo">Veronika — CBH & RTT Therapist</div>
+        <ul class="nav-links">
+            <li><a href="#who-i-am">Who I Am</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#modalities">Modalities</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="who-i-am">
+    <div class="hero-tag">Welcome to Therapy</div>
+    <h1>Welcome. I'm <em>Veronika</em></h1>
+    <p class="hero-sub">Ukrainian CBH and RTT hypnotherapist with a somatic focus. I specialise in nervous system regulation, helping women move from anxiety and avoidance into calm confidence and embodied presence.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION: ABOUT ME -->
+<section id="about">
+    <div class="section-tag cog">My Journey</div>
+    <h2 class="section-title">About Me</h2>
+    <p class="section-intro">I've walked my own path of healing — through lived experience, rigorous training, and a deep commitment to understanding the nervous system and how change actually happens.</p>
+
+    <div class="callout" style="background: linear-gradient(135deg, var(--cognitive-light), rgba(232, 239, 247, 0.4)); border-left: 4px solid var(--cognitive);">
+        <div class="callout-icon">🧠</div>
+        <div class="callout-text">
+            <strong>My Training</strong>
+            I have studied multiple evidence-based modalities — integrating Cognitive Behavioural Hypnotherapy, Rapid Transformational Therapy, somatic approaches, and nervous system regulation techniques. This isn't just theory — it's what I've learned works in the real world, often in my own world first.
+        </div>
+    </div>
+
+    <div class="callout" style="background: linear-gradient(135deg, var(--relax-light), rgba(232, 247, 236, 0.4)); border-left: 4px solid var(--relax);">
+        <div class="callout-icon">🌱</div>
+        <div class="callout-text">
+            <strong>My Approach</strong>
+            I specialise in working with women who are trapped in anxiety, perfectionism, people-pleasing, and nervous system dysregulation. My focus is on connecting mind and body — not just changing your thoughts, but recalibrating your nervous system so that calm, confidence, and presence become your default setting.
+        </div>
+    </div>
+
+    <div class="callout" style="background: linear-gradient(135deg, var(--hypno-light), rgba(240, 234, 247, 0.4)); border-left: 4px solid var(--hypno);">
+        <div class="callout-icon">✨</div>
+        <div class="callout-text">
+            <strong>What I Believe</strong>
+            Change isn't about willpower or forcing yourself harder. It's about understanding the patterns that are running the show — your beliefs, your nervous system responses, and the protective strategies you've developed. When you understand these, you can change them.
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION: MODALITIES -->
+<section id="modalities">
+    <div class="section-tag rel">Therapeutic Approaches</div>
+    <h2 class="section-title">What Modalities I Use</h2>
+    <p class="section-intro">I combine these powerful, evidence-based approaches to create a bespoke experience tailored to you.</p>
+
+    <div class="modality-grid">
+        <div class="modality-card cbh">
+            <div class="modality-icon">🧠✨</div>
+            <div class="modality-title">Cognitive Behavioural Hypnotherapy (CBH)</div>
+            <div class="modality-desc">Understanding and changing the thoughts, beliefs, and behaviours that keep you stuck. Combining the cognitive model with the power of hypnosis for deep-level change.</div>
+            <a href="cbh.html" class="cta-button cbh">Learn About CBH</a>
+        </div>
+
+        <div class="modality-card rtt">
+            <div class="modality-icon">⚡🔄</div>
+            <div class="modality-title">Rapid Transformational Therapy (RTT)</div>
+            <div class="modality-desc">Fast-track transformation using hypnosis to access the root of a belief and reframe it. RTT combines hypnotherapy, cognitive therapy, and mindset work for rapid breakthroughs.</div>
+            <a href="#" class="cta-button rtt" style="opacity: 0.7; cursor: not-allowed;">Coming Soon</a>
+        </div>
+    </div>
+
+    <div class="callout" style="margin-top: 3rem; background: var(--white); border-left: 4px solid var(--cognitive);">
+        <div class="callout-icon">🤝</div>
+        <div class="callout-text">
+            <strong>Why Both?</strong>
+            CBH is structured, collaborative, and focuses on building sustainable coping skills and changing the patterns that maintain distress. RTT is intensive and goal-focused — perfect for accessing and shifting deep blocks quickly. Depending on what you need, we'll use one or both.
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+    <p>Veronika — Cognitive Behavioural Hypnotherapist & RTT Practitioner</p>
+    <p style="margin-top:0.5rem; font-size:0.72rem;">Ukrainian | Somatic Focus | Nervous System Specialisation</p>
+</footer>
+
+<script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('section').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Highlight active nav link
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.style.background = '';
+            link.style.color = '';
+            if (link.getAttribute('href') === '#' + current) {
+                link.style.background = 'var(--cognitive-light)';
+                link.style.color = 'var(--cognitive)';
+            }
+        });
+    });
+</script>
+</body>
+</html>

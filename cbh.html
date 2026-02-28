@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Guide to Cognitive Behavioural Hypnotherapy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cognitive: #2C4A6E;
+    --cognitive-light: #E8EFF7;
+    --cognitive-mid: #4A7AB5;
+    --behavioural: #B5622A;
+    --behavioural-light: #FAF0E8;
+    --behavioural-mid: #D4844E;
+    --hypno: #5C3D7A;
+    --hypno-light: #F0EAF7;
+    --hypno-mid: #8A6AAD;
+    --relax: #3A6B4A;
+    --relax-light: #E8F4EC;
+    --relax-mid: #5A9B70;
+    --neutral: #F7F5F0;
+    --text: #1A1A2E;
+    --text-light: #5A5A72;
+    --white: #FFFFFF;
+    --border: #E2DDD8;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 40px rgba(0,0,0,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--neutral);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(247, 245, 240, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cognitive);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-light);
+    padding: 0.4rem 0.7rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover {
+    color: var(--cognitive);
+    background: var(--cognitive-light);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 120px 2rem 80px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--cognitive-light);
+    color: var(--cognitive);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--cognitive);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .pillars {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .pillar {
+    padding: 0.6rem 1.4rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .pillar-c { background: var(--cognitive-light); color: var(--cognitive); }
+  .pillar-b { background: var(--behavioural-light); color: var(--behavioural); }
+  .pillar-h { background: var(--hypno-light); color: var(--hypno); }
+
+  .hero-quote {
+    background: var(--white);
+    border-left: 4px solid var(--cognitive);
+    padding: 1.2rem 1.8rem;
+    border-radius: 0 12px 12px 0;
+    text-align: left;
+    max-width: 600px;
+    margin: 0 auto;
+    font-style: italic;
+    color: var(--text-light);
+    font-size: 1.05rem;
+  }
+
+  .hero-quote strong {
+    font-style: normal;
+    color: var(--text);
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 80px 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-tag.cog { color: var(--cognitive); }
+  .section-tag.beh { color: var(--behavioural); }
+  .section-tag.hyp { color: var(--hypno); }
+  .section-tag.rel { color: var(--relax); }
+  .section-tag.neu { color: var(--text-light); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+
+  .section-intro {
+    color: var(--text-light);
+    font-size: 1.05rem;
+    max-width: 680px;
+    margin-bottom: 3rem;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ─── CALLOUT BOX ─── */
+  .callout {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.6rem 2rem;
+    margin: 2rem 0;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .callout-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .callout-text strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    color: var(--cognitive);
+  }
+
+  /* ─── HOT CROSS BUN ─── */
+  .hcb-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .hcb-diagram {
+    position: relative;
+    width: 460px;
+    height: 460px;
+    max-width: 100%;
+  }
+
+  .hcb-node {
+    position: absolute;
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    font-weight: 600;
+    font-size: 0.82rem;
+    line-height: 1.3;
+    cursor: default;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 3px solid transparent;
+    z-index: 2;
+  }
+
+  .hcb-node:hover {
+    box-shadow: var(--shadow-hover);
+    z-index: 10;
+  }
+
+  .hcb-node .node-icon { font-size: 1.5rem; margin-bottom: 0.35rem; }
+
+  /* Top: Thoughts  — centred horizontally at top */
+  .hcb-thoughts {
+    top: 0;
+    left: calc(50% - 74px);
+    background: var(--cognitive-light);
+    color: var(--cognitive);
+    border-color: var(--cognitive);
+  }
+  .hcb-thoughts:hover { transform: translateY(-4px); }
+
+  /* Right: Behaviour */
+  .hcb-behaviour {
+    top: calc(50% - 74px);
+    right: 0;
+    background: var(--behavioural-light);
+    color: var(--behavioural);
+    border-color: var(--behavioural);
+  }
+  .hcb-behaviour:hover { transform: translateX(4px); }
+
+  /* Bottom: Emotions */
+  .hcb-emotions {
+    bottom: 0;
+    left: calc(50% - 74px);
+    background: var(--hypno-light);
+    color: var(--hypno);
+    border-color: var(--hypno);
+  }
+  .hcb-emotions:hover { transform: translateY(4px); }
+
+  /* Left: Physical Sensations */
+  .hcb-body {
+    top: calc(50% - 74px);
+    left: 0;
+    background: var(--relax-light);
+    color: var(--relax);
+    border-color: var(--relax);
+  }
+  .hcb-body:hover { transform: translateX(-4px); }
+
+  .hcb-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 82px; height: 82px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    padding: 0.5rem;
+    z-index: 3;
+  }
+
+  /* SVG arrows for HCB */
+  .hcb-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hcb-caption {
+    text-align: center;
+    color: var(--text-light);
+    font-style: italic;
+    font-size: 0.95rem;
+    max-width: 480px;
+  }
+
+  /* ─── COGNITIVE HIERARCHY ─── */
+  .pyramid-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .pyramid-level {
+    width: 100%;
+    border-radius: 12px;
+    padding: 1.4rem 2rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    position: relative;
+    cursor: default;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+  }
+
+  .pyramid-level:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .pyramid-level-1 {
+    background: #1A1A2E;
+    color: #fff;
+    border-color: #1A1A2E;
+    clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+    padding: 1.6rem 3rem;
+  }
+
+  .pyramid-level-2 {
+    background: var(--cognitive);
+    color: #fff;
+    border-color: var(--cognitive);
+    clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+    padding: 1.4rem 2.5rem;
+  }
+
+  .pyramid-level-3 {
+    background: var(--cognitive-mid);
+    color: #fff;
+    border-color: var(--cognitive-mid);
+    clip-path: polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%);
+    padding: 1.4rem 2rem;
+    width: 108%;
+  }
+
+  .pyramid-level-base {
+    background: var(--cognitive-light);
+    color: var(--cognitive);
+    border-color: var(--cognitive-mid);
+    padding: 1.4rem 2rem;
+    width: 116%;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .pyramid-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+  .pyramid-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .pyramid-desc {
+    font-size: 0.85rem;
+    opacity: 0.88;
+    line-height: 1.5;
+  }
+
+  .pyramid-examples {
+    font-size: 0.8rem;
+    font-style: italic;
+    opacity: 0.75;
+    margin-top: 0.3rem;
+  }
+
+  /* ─── ABC MODEL ─── */
+  .abc-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 1rem 0;
+    width: 100%;
+  }
+
+  .abc-step {
+    flex: 1;
+    min-width: 0;
+    background: var(--white);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border: 2px solid var(--border);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .abc-step:first-child { border-radius: 16px 0 0 16px; }
+  .abc-step:last-child { border-radius: 0 16px 16px 0; }
+
+  .abc-step:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    z-index: 5;
+  }
+
+  .abc-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .abc-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .abc-desc {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .abc-example {
+    font-size: 0.72rem;
+    font-style: italic;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .abc-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 1.6rem;
+    color: var(--text-light);
+    flex-shrink: 0;
+    padding: 0 0.2rem;
+  }
+
+  .step-a .abc-letter { color: var(--text-light); }
+  .step-b .abc-letter { color: var(--cognitive); }
+  .step-c .abc-letter { color: var(--hypno); }
+  .step-d .abc-letter { color: var(--relax); }
+  .step-e .abc-letter { color: var(--behavioural); }
+
+  .abc-key-callout {
+    background: var(--cognitive);
+    color: white;
+    padding: 1.2rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 1.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .abc-key-callout strong { font-weight: 700; }
+
+  /* ─── VICIOUS CYCLE ─── */
+  .cycle-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .cycle-diagram {
+    width: 500px;
+    max-width: 100%;
+    position: relative;
+  }
+
+  /* ─── ANS DIAGRAM ─── */
+  .ans-grid {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    max-width: 780px;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+
+  .ans-panel {
+    border-radius: 16px;
+    padding: 2rem 1.8rem;
+    border: 2px solid transparent;
+  }
+
+  .ans-panel.sns {
+    background: linear-gradient(135deg, #FFF0E8, #FAE5D3);
+    border-color: var(--behavioural-mid);
+  }
+
+  .ans-panel.pns {
+    background: linear-gradient(135deg, #E8F4EC, #D3EAD9);
+    border-color: var(--relax-mid);
+  }
+
+  .ans-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .ans-subtitle {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0.7;
+  }
+
+  .ans-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .ans-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .sns .ans-dot { background: var(--behavioural); }
+  .pns .ans-dot { background: var(--relax); }
+
+  .ans-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-light);
+  }
+
+  /* ─── LONGI TUDINAL FORMULATION ─── */
+  .form-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 560px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  .form-box {
+    width: 100%;
+    padding: 1.2rem 1.8rem;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid transparent;
+    position: relative;
+  }
+
+  .form-arrow {
+    font-size: 1.6rem;
+    color: var(--text-light);
+    padding: 0.2rem 0;
+  }
+
+  .form-box-1 { background: #1A1A2E; color: white; }
+  .form-box-2 { background: var(--cognitive); color: white; }
+  .form-box-3 { background: var(--cognitive-mid); color: white; }
+  .form-box-4 { background: var(--hypno); color: white; }
+  .form-box-5 { background: var(--hypno-light); color: var(--hypno); border-color: var(--hypno-mid); }
+
+  .form-box-sub {
+    font-size: 0.78rem;
+    font-weight: 400;
+    opacity: 0.82;
+    margin-top: 0.2rem;
+  }
+
+  /* ─── THINKING ERRORS GRID ─── */
+  .errors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .error-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .error-card:hover {
+    border-color: var(--cognitive);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+  }
+
+  .error-card:hover .error-example {
+    max-height: 80px;
+    opacity: 1;
+    margin-top: 0.6rem;
+  }
+
+  .error-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+
+  .error-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--cognitive);
+    margin-bottom: 0.4rem;
+  }
+
+  .error-def {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .error-example {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--text-light);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.3s;
+    border-top: 1px solid var(--border);
+    padding-top: 0;
+  }
+
+  .error-card:hover .error-example {
+    padding-top: 0.6rem;
+  }
+
+  .fear-callout {
+    background: var(--cognitive);
+    color: white;
+    border-radius: 16px;
+    padding: 1.6rem 2rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .fear-callout .fear-acronym {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+
+  .fear-callout p { font-size: 0.95rem; opacity: 0.9; }
+
+  /* ─── MYTH CARDS ─── */
+  .myths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .myth-card {
+    perspective: 1000px;
+    height: 180px;
+    cursor: pointer;
+  }
+
+  .myth-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .myth-card.flipped .myth-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .myth-front, .myth-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .myth-front {
+    background: #1A1A2E;
+    color: white;
+    border: 2px solid #2C2C4E;
+  }
+
+  .myth-back {
+    background: var(--relax-light);
+    color: var(--relax);
+    border: 2px solid var(--relax-mid);
+    transform: rotateY(180deg);
+  }
+
+  .myth-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    opacity: 0.6;
+  }
+
+  .myth-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .myth-back .myth-label { color: var(--relax); opacity: 0.7; }
+  .myth-back .myth-text { color: var(--text); }
+
+  .myth-flip-hint {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .nsh-callout {
+    background: linear-gradient(135deg, var(--hypno), #3D2456);
+    color: white;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+
+  .nsh-callout h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .nsh-callout p { font-size: 0.92rem; opacity: 0.92; line-height: 1.7; }
+
+  /* ─── JOURNEY TIMELINE ─── */
+  .timeline {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    padding-left: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 1.1rem;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--cognitive), var(--cognitive-mid), var(--hypno), var(--relax), var(--behavioural));
+    border-radius: 2px;
+  }
+
+  .timeline-step {
+    position: relative;
+    margin-bottom: 2.5rem;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem 1.8rem;
+    border: 2px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .timeline-step:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.55rem;
+    top: 1.5rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px currentColor;
+  }
+
+  .step-1 .timeline-dot { color: var(--cognitive); background: var(--cognitive); }
+  .step-2 .timeline-dot { color: var(--cognitive-mid); background: var(--cognitive-mid); }
+  .step-3 .timeline-dot { color: var(--hypno); background: var(--hypno); }
+  .step-4 .timeline-dot { color: var(--relax); background: var(--relax); }
+  .step-5 .timeline-dot { color: var(--behavioural); background: var(--behavioural); }
+
+  .timeline-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .timeline-desc {
+    font-size: 0.87rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .key-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .key-feature {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .key-feature-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .key-feature-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .key-feature-desc { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+
+  /* ─── COPING TOOLKIT ─── */
+  .toolkit-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: 100px;
+    border: 2px solid var(--border);
+    background: var(--white);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active-relax, .tab-btn:hover.tab-relax { background: var(--relax-light); border-color: var(--relax-mid); color: var(--relax); }
+  .tab-btn.active-cog, .tab-btn:hover.tab-cog { background: var(--cognitive-light); border-color: var(--cognitive-mid); color: var(--cognitive); }
+  .tab-btn.active-mind, .tab-btn:hover.tab-mind { background: var(--hypno-light); border-color: var(--hypno-mid); color: var(--hypno); }
+  .tab-btn.active-beh, .tab-btn:hover.tab-beh { background: var(--behavioural-light); border-color: var(--behavioural-mid); color: var(--behavioural); }
+
+  .toolkit-panel { display: none; }
+  .toolkit-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+
+  .tool-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .tool-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .tool-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--text); }
+  .tool-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
+
+  .tool-card.relax-card { border-color: var(--relax-mid); }
+  .tool-card.cog-card { border-color: var(--cognitive-mid); }
+  .tool-card.mind-card { border-color: var(--hypno-mid); }
+  .tool-card.beh-card { border-color: var(--behavioural-mid); }
+
+  /* ─── CUE CARD ─── */
+  .cue-card {
+    max-width: 540px;
+    margin: 3rem auto 0;
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .cue-card-header {
+    background: var(--cognitive);
+    color: white;
+    padding: 1.2rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .cue-card-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+  }
+
+  .cue-card-body { padding: 0; }
+
+  .cue-row {
+    padding: 1.2rem 1.8rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .cue-row:last-child { border-bottom: none; }
+
+  .cue-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cognitive-light);
+    color: var(--cognitive);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .cue-label { font-weight: 700; font-size: 0.85rem; color: var(--text); }
+  .cue-hint { font-size: 0.8rem; color: var(--text-light); font-style: italic; margin-top: 0.2rem; }
+
+  /* ─── YOUR ROLE ─── */
+  .role-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .role-panel {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+  }
+
+  .role-panel h4 {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .role-therapist h4 { color: var(--cognitive); border-color: var(--cognitive-light); }
+  .role-you h4 { color: var(--behavioural); border-color: var(--behavioural-light); }
+
+  .role-item {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    margin-bottom: 0.8rem;
+    font-size: 0.87rem;
+    line-height: 1.5;
+  }
+
+  .role-check {
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  .practice-callout {
+    background: #1A1A2E;
+    color: white;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem 0;
+  }
+
+  .practice-callout .practice-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #F5C842;
+    margin-bottom: 0.5rem;
+  }
+
+  .practice-callout p { font-size: 0.95rem; opacity: 0.88; max-width: 500px; margin: 0 auto; }
+
+  .practice-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .practice-item {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .practice-item-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .practice-item-name { font-weight: 700; font-size: 0.85rem; margin-bottom: 0.2rem; }
+  .practice-item-desc { font-size: 0.78rem; color: var(--text-light); }
+
+  .honesty-callout {
+    background: var(--behavioural-light);
+    border: 2px solid var(--behavioural-mid);
+    border-radius: 16px;
+    padding: 1.6rem 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .honesty-callout h4 {
+    font-weight: 700;
+    color: var(--behavioural);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .honesty-callout p {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .goal-callout {
+    background: linear-gradient(135deg, var(--cognitive), var(--hypno));
+    color: white;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .goal-callout p {
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.7;
+    opacity: 0.95;
+  }
+
+  .goal-callout strong {
+    font-style: normal;
+    font-size: 1.1rem;
+    display: block;
+    margin-top: 0.5rem;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1A1A2E;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    margin-top: 4rem;
+  }
+
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .ans-grid { grid-template-columns: 1fr; }
+    .ans-vs { display: none; }
+    .abc-flow { flex-direction: column; }
+    .abc-arrow { transform: rotate(90deg); }
+    .role-split { grid-template-columns: 1fr; }
+    .key-features { grid-template-columns: 1fr; }
+    .hcb-diagram { width: 320px; height: 320px; }
+    .hcb-node { width: 110px; height: 110px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero > *:nth-child(5) { animation-delay: 0.5s; }
+
+  /* Section background alternation */
+  .section-alt { background: var(--white); }
+  .section-wrapper-alt { background: var(--white); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Cognitive Behavioural Hypnotherapy</div>
+    <ul class="nav-links">
+      <li><a href="#what-is-cbh">What is CBH</a></li>
+      <li><a href="#models">Models</a></li>
+      <li><a href="#thinking-errors">Thinking Errors</a></li>
+      <li><a href="#hypnosis">Hypnosis</a></li>
+      <li><a href="#journey">The Journey</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#your-role">Your Role</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="what-is-cbh">
+  <div class="hero-tag">Your Guide to CBH</div>
+  <h1>Understanding the <em>Cognitive Behavioural Hypnotherapy Model</em> and how to work with it</h1>
+  <p class="hero-sub">Cognitive Behavioural Hypnotherapy is an evidence-based approach that helps you understand and change the thoughts, beliefs, and behaviours that are keeping you stuck.</p>
+  <div class="pillars">
+    <div class="pillar pillar-c">🧠 Cognitive — how you think</div>
+    <div class="pillar pillar-b">🚶 Behavioural — what you do</div>
+    <div class="pillar pillar-h">✨ Hypnotherapy — deep-level change</div>
+  </div>
+  <div class="hero-quote">
+    <strong>"It's not events themselves that disturb us — it's our beliefs about them."</strong><br>
+    This is the founding idea of CBH. And it means that change is always possible — because beliefs can be examined, challenged, and transformed.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: WHAT IS CBH -->
+<section>
+  <div class="section-tag neu">Overview</div>
+  <h2 class="section-title">What CBH is — and what it can help with</h2>
+  <p class="section-intro">CBH brings together three powerful, evidence-based disciplines into one integrated approach.</p>
+
+  <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:1rem; margin-bottom:2rem;">
+    <div class="callout" style="border-left:4px solid var(--cognitive); background:var(--cognitive-light);">
+      <div class="callout-icon">🧠</div>
+      <div class="callout-text">
+        <strong>Cognitive</strong>
+        Examines the thoughts and beliefs that drive your emotional responses. You learn to identify distorted thinking patterns and replace them with more accurate, helpful ones.
+      </div>
+    </div>
+    <div class="callout" style="border-left:4px solid var(--behavioural); background:var(--behavioural-light);">
+      <div class="callout-icon">🚶</div>
+      <div class="callout-text">
+        <strong>Behavioural</strong>
+        Works with the actions and avoidances that maintain your difficulties. Through structured experiments and graded tasks, you test old beliefs against new evidence.
+      </div>
+    </div>
+    <div class="callout" style="border-left:4px solid var(--hypno); background:var(--hypno-light);">
+      <div class="callout-icon">✨</div>
+      <div class="callout-text">
+        <strong>Hypnotherapy</strong>
+        Uses your imagination and focused attention to install change at a deep, emotional level — not just intellectually, but in a way you actually feel.
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="background:var(--white);">
+    <div class="callout-icon">🎯</div>
+    <div class="callout-text">
+      <strong>The Core Goal</strong>
+      CBH is goal-focused, time-limited, and collaborative. The aim is not for you to become dependent on therapy — it's to train you to become your own therapist. The tools you develop here are yours for life.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<footer>
+  <p>Cognitive Behavioural Hypnotherapy — Client Psychoeducation Resource</p>
+  <p style="margin-top:0.5rem; font-size:0.72rem;">Based on the Hypno-CBT® model · UK College of Hypnosis & Hypnotherapy</p>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.toolkit-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.className = b.className.replace(/active-\w+/g, '').trim();
+    });
+    document.getElementById('panel-' + tab).classList.add('active');
+    btn.classList.add('active-' + tab);
+  }
+
+  // Scroll-triggered fade in for sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('section, .section-wrapper-alt').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.background = '';
+      link.style.color = '';
+      if (link.getAttribute('href') === '#' + current) {
+        link.style.background = 'var(--cognitive-light)';
+        link.style.color = 'var(--cognitive)';
+      }
+    });
+  });
+</script>
+</body>
+</html>
